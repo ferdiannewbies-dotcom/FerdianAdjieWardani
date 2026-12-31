@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAF7F2">
+  <title>Nadra & Ferdian — 1st Anniversary</title>
+  <meta name="description" content="Perayaan satu tahun perjalanan cinta Nadra Qaisara dan Ferdian Adjie Wardani.">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: "#FAF7F2",
+            rose: "#D8A7B1",
+            burgundy: "#8C3B4A",
+            charcoal: "#2C2C2C"
+          },
+          fontFamily: {
+            serif: ["Cormorant Garamond", "Georgia", "serif"],
+            sans: ["Plus Jakarta Sans", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root { --cream:#FAF7F2; --rose:#D8A7B1; --burgundy:#8C3B4A; --charcoal:#2C2C2C; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--cream); color: var(--charcoal); overflow-x: hidden; }
+    body::before {
+      content:""; position:fixed; inset:0; pointer-events:none; z-index:-1; opacity:.38;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.11'/%3E%3C/svg%3E");
+    }
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity .75s ease, transform .75s ease; }
+    .reveal.visible { opacity:1; transform:none; }
+    .hero-glow { background:radial-gradient(circle at 50% 35%, rgba(216,167,177,.38), transparent 34%), linear-gradient(180deg, #fff 0%, var(--cream) 100%); }
+    .script-line { width:70px; height:1px; background:var(--rose); }
+    .floating-heart { position:absolute; color:rgba(140,59,74,.22); animation:drift 9s ease-in-out infinite; user-select:none; }
+    @keyframes drift { 0%,100% { transform:translateY(0) rotate(-8deg); } 50% { transform:translateY(-18px) rotate(8deg); } }
+    .counter-box { box-shadow:0 12px 40px rgba(140,59,74,.07); }
+    .timeline-line { position:absolute; left:19px; top:8px; bottom:-8px; width:1px; background:linear-gradient(var(--rose), rgba(216,167,177,.12)); }
+    @media (min-width:768px) { .timeline-line { left:50%; } }
+    .timeline-dot { box-shadow:0 0 0 7px var(--cream); }
+    .polaroid { transition:transform .35s ease, box-shadow .35s ease; }
+    .polaroid:hover { transform:rotate(0deg) translateY(-8px) !important; box-shadow:0 18px 35px rgba(44,44,44,.14); z-index:10; }
+    .polaroid .caption { max-height:0; opacity:0; overflow:hidden; transition:max-height .35s ease, opacity .35s ease, margin .35s ease; }
+    .polaroid:hover .caption, .polaroid:focus-within .caption, .polaroid.open .caption { max-height:70px; opacity:1; margin-top:.7rem; }
+    .envelope { perspective:1000px; cursor:pointer; }
+    .envelope-wrap { position:relative; width:min(330px,82vw); height:220px; }
+    .envelope-back { position:absolute; inset:35px 0 0; background:#c98f9b; border-radius:4px; box-shadow:0 22px 45px rgba(140,59,74,.15); }
+    .envelope-letter { position:absolute; left:18px; right:18px; bottom:18px; height:185px; background:#fffdf8; border-radius:3px; padding:18px 20px; overflow:hidden; transition:transform .8s cubic-bezier(.2,.8,.2,1), height .8s ease; z-index:2; }
+    .envelope.open .envelope-letter { transform:translateY(-155px); height:300px; box-shadow:0 15px 35px rgba(44,44,44,.12); }
+    .envelope-front { position:absolute; inset:35px 0 0; z-index:3; background:#dfaeb8; clip-path:polygon(0 100%,50% 42%,100% 100%); }
+    .envelope-front::after { content:""; position:absolute; inset:0; background:linear-gradient(135deg, transparent 49.5%, rgba(140,59,74,.12) 50%, transparent 50.5%), linear-gradient(225deg, transparent 49.5%, rgba(140,59,74,.12) 50%, transparent 50.5%); }
+    .seal { position:absolute; left:50%; top:94px; transform:translate(-50%,-50%); z-index:5; width:48px; height:48px; border-radius:50%; background:var(--burgundy); color:white; display:grid; place-items:center; transition:transform .5s ease, opacity .35s .15s; box-shadow:0 5px 15px rgba(140,59,74,.25); }
+    .envelope.open .seal { transform:translate(-50%,-50%) scale(.6); opacity:0; }
+    .flip-card { height:220px; perspective:1000px; cursor:pointer; }
+    .flip-inner { position:relative; width:100%; height:100%; transition:transform .65s cubic-bezier(.2,.7,.2,1); transform-style:preserve-3d; }
+    .flip-card.flipped .flip-inner { transform:rotateY(180deg); }
+    .flip-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:18px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:22px; }
+    .flip-back { transform:rotateY(180deg); background:var(--burgundy); color:white; }
+    .music-btn { box-shadow:0 10px 30px rgba(140,59,74,.22); }
+    .music-playing { animation:pulse-ring 1.8s ease-out infinite; }
+    @keyframes pulse-ring { 0% { box-shadow:0 10px 30px rgba(140,59,74,.22),0 0 0 0 rgba(140,59,74,.25); } 70% { box-shadow:0 10px 30px rgba(140,59,74,.22),0 0 0 12px rgba(140,59,74,0); } 100% { box-shadow:0 10px 30px rgba(140,59,74,.22),0 0 0 0 rgba(140,59,74,0); } }
+    .opening-screen { position:fixed; inset:0; z-index:100; display:grid; place-items:center; background:radial-gradient(circle at center, #fffaf7 0%, #f1dce0 100%); transition:opacity .9s ease, visibility .9s ease; }
+    .opening-screen.closed { opacity:0; visibility:hidden; }
+    .opening-card { width:min(520px,calc(100% - 36px)); text-align:center; }
+    .opening-heart { width:92px; height:92px; margin:0 auto 24px; display:grid; place-items:center; border-radius:50%; background:var(--burgundy); color:white; font-size:36px; box-shadow:0 18px 50px rgba(140,59,74,.25); animation:heart-beat 1.8s ease-in-out infinite; }
+    @keyframes heart-beat { 0%,100% { transform:scale(1); } 45% { transform:scale(1.09); } }
+    .open-surprise { position:relative; overflow:hidden; }
+    .open-surprise::after { content:""; position:absolute; inset:-100%; background:linear-gradient(110deg, transparent 42%, rgba(255,255,255,.45) 50%, transparent 58%); transform:translateX(-70%); animation:shine 3s ease-in-out infinite; }
+    @keyframes shine { 0%,55% { transform:translateX(-70%); } 100% { transform:translateX(70%); } }
+    #confettiCanvas { position:fixed; inset:0; z-index:90; pointer-events:none; }
+    .touch-heart { position:fixed; z-index:80; pointer-events:none; font-size:18px; color:var(--burgundy); animation:touch-rise 1.2s ease-out forwards; }
+    @keyframes touch-rise { 0% { opacity:1; transform:translate(-50%,-20%) scale(.7) rotate(-12deg); } 100% { opacity:0; transform:translate(-50%,-150px) scale(1.5) rotate(12deg); } }
+    .love-prompt { transition:transform .25s ease, background .25s ease; }
+    .love-prompt:active { transform:scale(.97); }
+    .promise-box { position:relative; min-height:300px; overflow:hidden; border:1px solid rgba(140,59,74,.12); background:linear-gradient(145deg, rgba(255,255,255,.92), rgba(243,228,230,.78)); }
+    .promise-lock { transition:opacity .55s ease, transform .55s ease; }
+    .promise-box.revealed .promise-lock { opacity:0; transform:scale(.8) rotate(-8deg); pointer-events:none; }
+    .promise-content { opacity:0; transform:translateY(18px) scale(.98); transition:opacity .7s .25s ease, transform .7s .25s ease; }
+    .promise-box.revealed .promise-content { opacity:1; transform:none; }
+    .progress-ring { transform:rotate(-90deg); }
+    .progress-ring circle { transition:stroke-dashoffset 1s ease; }
+    .wish-sky { position:relative; min-height:430px; overflow:hidden; border-radius:28px; background:linear-gradient(145deg, #26313a 0%, #4f3b43 48%, #8c3b4a 100%); box-shadow:0 24px 70px rgba(44,44,44,.16); }
+    .wish-sky::before { content:""; position:absolute; inset:0; opacity:.45; background-image:radial-gradient(circle, rgba(255,255,255,.9) 1px, transparent 1.5px); background-size:34px 34px; }
+    .wish-star { position:absolute; z-index:3; width:44px; height:44px; border:1px solid rgba(255,255,255,.28); border-radius:50%; display:grid; place-items:center; color:#fff4d6; background:rgba(255,255,255,.07); backdrop-filter:blur(4px); transition:transform .35s ease, background .35s ease, box-shadow .35s ease; cursor:pointer; }
+    .wish-star::before { content:"✦"; font-size:16px; }
+    .wish-star:hover, .wish-star.active { transform:scale(1.18); background:rgba(216,167,177,.35); box-shadow:0 0 28px rgba(255,223,178,.45); }
+    .wish-message { position:absolute; z-index:4; left:24px; right:24px; bottom:24px; min-height:90px; display:flex; align-items:center; justify-content:center; text-align:center; border:1px solid rgba(255,255,255,.14); border-radius:18px; background:rgba(44,44,44,.32); backdrop-filter:blur(10px); color:white; padding:18px 22px; transition:opacity .25s ease, transform .25s ease; }
+    .wish-message.changing { opacity:0; transform:translateY(6px); }
+    @media (prefers-reduced-motion: reduce) { .opening-heart, .touch-heart, .floating-heart { animation:none; } .reveal { transition:none; } }
+  </style>
+</head>
+<body class="font-sans">
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <div id="openingScreen" class="opening-screen" role="dialog" aria-modal="true" aria-label="Pembuka kejutan anniversary">
+    <div class="opening-card px-5">
+      <div class="opening-heart" aria-hidden="true">♥</div>
+      <p class="text-burgundy text-[11px] tracking-[.32em] font-semibold uppercase">Ada sesuatu untuk kalian</p>
+      <h2 class="font-serif text-4xl md:text-6xl font-semibold mt-4 leading-tight">Satu tahun.<br><span class="italic text-burgundy">Dan masih memilihmu.</span></h2>
+      <p class="mt-5 mx-auto max-w-sm text-sm leading-7 text-charcoal/65">Silakan sentuh tombol ini untuk membuka cerita cinta Nadra & Ferdian.</p>
+      <button id="openSurprise" class="open-surprise mt-7 rounded-full bg-burgundy px-8 py-4 text-xs font-semibold tracking-[.18em] text-white shadow-xl hover:bg-[#742d39] transition" type="button">BUKA KEJUTAN ♥</button>
+    </div>
+  </div>
+
+  <button id="musicBtn" class="music-btn fixed bottom-5 right-5 z-50 h-14 w-14 rounded-full bg-burgundy text-white flex items-center justify-center" aria-label="Putar musik latar" aria-pressed="false">
+    <svg id="musicIcon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>
+  </button>
+
+  <header class="hero-glow relative min-h-[92vh] flex items-center justify-center px-5 overflow-hidden">
+    <span class="floating-heart text-3xl left-[8%] top-[18%]">♥</span>
+    <span class="floating-heart text-xl right-[10%] top-[28%]" style="animation-delay:-3s">♥</span>
+    <span class="floating-heart text-2xl right-[18%] bottom-[18%]" style="animation-delay:-5s">♡</span>
+    <div class="text-center max-w-4xl reveal">
+      <p class="text-burgundy tracking-[.32em] text-[11px] md:text-xs font-semibold uppercase mb-6">Our first chapter</p>
+      <h1 class="font-serif text-5xl sm:text-6xl md:text-8xl font-semibold leading-[.92] text-charcoal">Nadra Qaisara<br><span class="text-burgundy italic">&amp;</span> Ferdian Adjie Wardani</h1>
+      <div class="flex items-center justify-center gap-4 my-7"><span class="script-line"></span><span class="text-burgundy">✦</span><span class="script-line"></span></div>
+      <p class="text-sm md:text-base tracking-wide text-charcoal/75">365 Hari Bersama • Merayakan 1 Tahun Perjalanan Kita</p>
+      <a href="#counter" class="inline-flex mt-9 items-center gap-3 rounded-full border border-burgundy/20 px-6 py-3 text-xs font-semibold tracking-widest text-burgundy hover:bg-burgundy hover:text-white transition">LIHAT CERITA KITA
+        <span aria-hidden="true">↓</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section id="counter" class="px-5 py-20 md:py-28">
+      <div class="max-w-5xl mx-auto text-center reveal">
+        <p class="text-burgundy text-xs tracking-[.28em] font-semibold uppercase mb-3">Waktu yang sudah kita arungi</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-semibold mb-10">Sejak hati berlabuh bersama</h2>
+        <div class="counter-box grid grid-cols-2 md:grid-cols-4 gap-px rounded-2xl bg-burgundy/10 border border-burgundy/10 overflow-hidden max-w-3xl mx-auto">
+          <div class="bg-white/80 px-3 py-7"><strong id="days" class="font-serif text-4xl md:text-5xl text-burgundy">0</strong><span class="block mt-2 text-[11px] tracking-[.2em] uppercase">Hari</span></div>
+          <div class="bg-white/80 px-3 py-7"><strong id="hours" class="font-serif text-4xl md:text-5xl text-burgundy">0</strong><span class="block mt-2 text-[11px] tracking-[.2em] uppercase">Jam</span></div>
+          <div class="bg-white/80 px-3 py-7"><strong id="minutes" class="font-serif text-4xl md:text-5xl text-burgundy">0</strong><span class="block mt-2 text-[11px] tracking-[.2em] uppercase">Menit</span></div>
+          <div class="bg-white/80 px-3 py-7"><strong id="seconds" class="font-serif text-4xl md:text-5xl text-burgundy">0</strong><span class="block mt-2 text-[11px] tracking-[.2em] uppercase">Detik</span></div>
+        </div>
+        <p class="mt-6 text-sm text-charcoal/55">Mulai sejak 1 Januari 2026</p>
+      </div>
+    </section>
+
+    <section id="story" class="px-5 py-20 md:py-28 bg-white/55">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-14 reveal">
+          <p class="text-burgundy text-xs tracking-[.28em] font-semibold uppercase mb-3">Our Story</p>
+          <h2 class="font-serif text-4xl md:text-5xl font-semibold">Jejak langkah yang membawa kita</h2>
+        </div>
+        <div id="timeline" class="relative space-y-10 md:space-y-14">
+          <div class="timeline-line"></div>
+
+          <article class="relative grid md:grid-cols-2 gap-5 md:gap-16 reveal">
+            <div class="md:text-right md:pr-2 pl-14 md:pl-0">
+              <span class="text-burgundy text-xs font-semibold tracking-widest">2026 • ROBLOX MAP HUTAN</span>
+              <h3 class="font-serif text-3xl font-semibold mt-2">Awal Bertemu</h3>
+              <p class="mt-3 text-sm leading-7 text-charcoal/70">Di sebuah peta hutan Roblox, percakapan sederhana perlahan tumbuh menjadi rasa yang membuat jarak terasa lebih dekat.</p>
+              <time class="block mt-3 text-xs text-burgundy/70">1 Januari 2026</time>
+            </div>
+            <div class="absolute md:absolute md:left-1/2 md:-translate-x-1/2 left-0 top-0 timeline-dot w-10 h-10 rounded-full bg-burgundy border-4 border-cream flex items-center justify-center text-white z-10"><span class="text-xs">01</span></div>
+            <div class="hidden md:block"></div>
+          </article>
+
+          <article class="relative grid md:grid-cols-2 gap-5 md:gap-16 reveal">
+            <div class="hidden md:block"></div>
+            <div class="absolute md:left-1/2 md:-translate-x-1/2 left-0 top-0 timeline-dot w-10 h-10 rounded-full bg-rose border-4 border-cream flex items-center justify-center text-burgundy z-10"><span class="text-xs">02</span></div>
+            <div class="pl-14 md:pl-2">
+              <span class="text-burgundy text-xs font-semibold tracking-widest">2026 • OBROLAN ONLINE</span>
+              <h3 class="font-serif text-3xl font-semibold mt-2">Mulai Semakin Dekat</h3>
+              <p class="mt-3 text-sm leading-7 text-charcoal/70">Sejak 1 Januari, obrolan yang singkat berubah menjadi rutinitas rindu, tawa kecil, dan kabar yang saling ditunggu.</p>
+              <time class="block mt-3 text-xs text-burgundy/70">1 Januari 2026</time>
+            </div>
+          </article>
+
+          <article class="relative grid md:grid-cols-2 gap-5 md:gap-16 reveal">
+            <div class="md:text-right md:pr-2 pl-14 md:pl-0">
+              <span class="text-burgundy text-xs font-semibold tracking-widest">2026 • MULAI MENJADI KITA</span>
+              <h3 class="font-serif text-3xl font-semibold mt-2">Hari Jadian</h3>
+              <p class="mt-3 text-sm leading-7 text-charcoal/70">hari ketika “aku” dan “kamu” dengan tenang memilih menjadi “kita.”</p>
+              <time class="block mt-3 text-xs text-burgundy/70">1 Januari 2026</time>
+            </div>
+            <div class="absolute md:absolute md:left-1/2 md:-translate-x-1/2 left-0 top-0 timeline-dot w-10 h-10 rounded-full bg-burgundy border-4 border-cream flex items-center justify-center text-white z-10"><span class="text-xs">03</span></div>
+            <div class="hidden md:block"></div>
+          </article>
+
+          <article class="relative grid md:grid-cols-2 gap-5 md:gap-16 reveal">
+            <div class="hidden md:block"></div>
+            <div class="absolute md:left-1/2 md:-translate-x-1/2 left-0 top-0 timeline-dot w-10 h-10 rounded-full bg-rose border-4 border-cream flex items-center justify-center text-burgundy z-10"><span class="text-xs">04</span></div>
+            <div class="pl-14 md:pl-2">
+              <span class="text-burgundy text-xs font-semibold tracking-widest">2026 • MOMEN FAVORIT</span>
+              <h3 class="font-serif text-3xl font-semibold mt-2">Cerita yang Kita Simpan</h3>
+              <p class="mt-3 text-sm leading-7 text-charcoal/70">Dari tawa saat bermain Roblox sampai kabar kecil yang selalu ditunggu—jarak tidak menghalangi rasa untuk tumbuh.</p>
+              <time class="block mt-3 text-xs text-burgundy/70">Sepanjang 2026</time>
+            </div>
+          </article>
+
+          <article class="relative grid md:grid-cols-2 gap-5 md:gap-16 reveal">
+            <div class="md:text-right md:pr-2 pl-14 md:pl-0">
+              <span class="text-burgundy text-xs font-semibold tracking-widest">2026 • SATU TAHUN BERSAMA</span>
+              <h3 class="font-serif text-3xl font-semibold mt-2">1st Anniversary</h3>
+              <p class="mt-3 text-sm leading-7 text-charcoal/70">Hari ini kita merayakan bukan sekadar angka, melainkan semua doa yang membuat kita tetap memilih satu sama lain.</p>
+              <time class="block mt-3 text-xs text-burgundy/70">1 Januari 2027</time>
+            </div>
+            <div class="absolute md:absolute md:left-1/2 md:-translate-x-1/2 left-0 top-0 timeline-dot w-10 h-10 rounded-full bg-burgundy border-4 border-cream flex items-center justify-center text-white z-10"><span class="text-xs">05</span></div>
+            <div class="hidden md:block"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="px-5 py-20 md:py-28">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12 reveal">
+          <p class="text-burgundy text-xs tracking-[.28em] font-semibold uppercase mb-3">Snapshots</p>
+          <h2 class="font-serif text-4xl md:text-5xl font-semibold">Galeri Kenangan Kita</h2>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-8">
+          <button class="polaroid open:bg-transparent bg-white p-2 pb-5 md:p-3 md:pb-7 shadow-lg text-left" style="transform:rotate(-2deg)" aria-label="Lihat kenangan pertama bertemu">
+            <div class="aspect-[4/5] overflow-hidden bg-[#ead7c6]">
+              <img src="pertemuan-map-hutan.png" alt="Pertemuan pertama Nadra dan Ferdian di Map Hutan Roblox" class="w-full h-full object-cover object-center">
+            </div>
+            <div class="caption px-2"><p class="font-serif text-lg font-semibold">Pertemuan di Map Hutan</p><p class="text-[10px] text-burgundy mt-1">1 Jan 2026</p></div>
+          </button>
+          <button class="polaroid open:bg-transparent bg-white p-2 pb-5 md:p-3 md:pb-7 shadow-lg text-left" style="transform:rotate(2.5deg)" aria-label="Lihat kenangan kencan pertama">
+            <div class="aspect-[4/5] overflow-hidden bg-[#cdd4bd]">
+              <img src="bermain-dan-bercerita.png" alt="Nadra dan Ferdian bermain dan bercerita di Roblox" class="w-full h-full object-cover object-center">
+            </div>
+            <div class="caption px-2"><p class="font-serif text-lg font-semibold">Bermain dan Bercerita</p><p class="text-[10px] text-burgundy mt-1">Jan 2026</p></div>
+          </button>
+          <button class="polaroid open:bg-transparent bg-white p-2 pb-5 md:p-3 md:pb-7 shadow-lg text-left" style="transform:rotate(-1deg)" aria-label="Lihat kenangan hari jadian">
+            <div class="aspect-[4/5] overflow-hidden bg-[#d8a7b1]">
+              <img src="mulai-menjadi-kita.png" alt="Nadra dan Ferdian mulai menjadi kita" class="w-full h-full object-cover object-center">
+            </div>
+            <div class="caption px-2"><p class="font-serif text-lg font-semibold">Mulai Menjadi Kita</p><p class="text-[10px] text-burgundy mt-1">1 Jan 2026</p></div>
+          </button>
+          <button class="polaroid open:bg-transparent bg-white p-2 pb-5 md:p-3 md:pb-7 shadow-lg text-left" style="transform:rotate(1.8deg)" aria-label="Lihat kenangan perjalanan">
+            <div class="aspect-[4/5] overflow-hidden bg-[#b9c8c1]">
+              <img src="pesan-yang-selalu-ditunggu.png" alt="Pesan yang selalu ditunggu dalam hubungan jarak jauh" class="w-full h-full object-cover object-top">
+            </div>
+            <div class="caption px-2"><p class="font-serif text-lg font-semibold">Pesan yang Selalu Ditunggu</p><p class="text-[10px] text-burgundy mt-1">Sepanjang LDR</p></div>
+          </button>
+          <button class="polaroid open:bg-transparent bg-white p-2 pb-5 md:p-3 md:pb-7 shadow-lg text-left" style="transform:rotate(-2.5deg)" aria-label="Lihat kenangan senja">
+            <div class="aspect-[4/5] overflow-hidden bg-[#b57a7e]">
+              <img src="dekat-meski-berjarak.png" alt="Potret Nadra dan Ferdian saat dekat meski berjarak" class="w-full h-full object-cover object-center">
+            </div>
+            <div class="caption px-2"><p class="font-serif text-lg font-semibold">Dekat Meski Berjarak</p><p class="text-[10px] text-burgundy mt-1">2026</p></div>
+          </button>
+          <button class="polaroid open:bg-transparent bg-white p-2 pb-5 md:p-3 md:pb-7 shadow-lg text-left" style="transform:rotate(2deg)" aria-label="Lihat kenangan anniversary">
+            <div class="aspect-[4/5] overflow-hidden bg-[#eadfca]">
+              <img src="satu-tahun-penuh-cinta.png" alt="Kenangan satu tahun penuh cinta Nadra dan Ferdian" class="w-full h-full object-cover object-center">
+            </div>
+            <div class="caption px-2"><p class="font-serif text-lg font-semibold">Satu Tahun Penuh Cinta</p><p class="text-[10px] text-burgundy mt-1">1 Jan 2027</p></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="letter" class="px-5 py-20 md:py-28 bg-white/55">
+      <div class="max-w-4xl mx-auto text-center reveal">
+        <p class="text-burgundy text-xs tracking-[.28em] font-semibold uppercase mb-3">A Note for Us</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-semibold mb-10">Surat dari Hati</h2>
+        <div class="envelope mx-auto" id="envelope" role="button" tabindex="0" aria-label="Buka surat untuk Nadra" aria-expanded="false">
+          <div class="envelope-wrap mx-auto">
+            <div class="envelope-back"></div>
+            <div class="envelope-letter">
+              <p class="font-serif text-xl text-burgundy text-left">Untuk Nadra,</p>
+              <p class="mt-3 text-sm leading-6 text-left text-charcoal/75">Terima kasih telah menjadi tempat yang hangat meski kita masih berjarak dan belum pernah bertemu langsung. Bersamamu, setiap kabar dan obrolan terasa berharga. Mari terus tumbuh sampai satu hari kita benar-benar bisa bertemu.</p>
+              <p class="mt-4 font-serif italic text-burgundy text-right">— Ferdian</p>
+            </div>
+            <div class="envelope-front"></div>
+            <div class="seal"><span class="text-lg">♥</span></div>
+          </div>
+          <p id="letterHint" class="mt-12 text-xs tracking-widest text-burgundy font-semibold uppercase">Klik untuk membuka surat</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gratitude" class="px-5 py-20 md:py-28">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-12 reveal">
+          <p class="text-burgundy text-xs tracking-[.28em] font-semibold uppercase mb-3">Little Things</p>
+          <h2 class="font-serif text-4xl md:text-5xl font-semibold">Alasan Aku Bersyukur Punya Kamu</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+          <button class="flip-card reveal" aria-label="Balik kartu alasan bersyukur"><div class="flip-inner"><div class="flip-face bg-white border border-burgundy/10"><span class="text-3xl mb-4">☺</span><p class="font-serif text-2xl font-semibold text-burgundy">Senyummu</p><span class="mt-3 text-[10px] tracking-widest uppercase text-charcoal/45">Balik kartu</span></div><div class="flip-face flip-back"><p class="font-serif text-2xl leading-snug">Senyummu selalu berhasil membuat hari yang berat terasa lebih ringan.</p></div></div></button>
+          <button class="flip-card reveal" aria-label="Balik kartu alasan bersyukur"><div class="flip-inner"><div class="flip-face bg-[#f3e4e6] border border-burgundy/10"><span class="text-3xl mb-4">🎮</span><p class="font-serif text-2xl font-semibold text-burgundy">Bermain Bersama</p><span class="mt-3 text-[10px] tracking-widest uppercase text-charcoal/45">Balik kartu</span></div><div class="flip-face flip-back"><p class="font-serif text-2xl leading-snug">Dunia Roblox dan Map Hutan adalah awal cerita kecil yang membuatku ingin mengenalmu lebih dalam.</p></div></div></button>
+          <button class="flip-card reveal" aria-label="Balik kartu alasan bersyukur"><div class="flip-inner"><div class="flip-face bg-white border border-burgundy/10"><span class="text-3xl mb-4">♡</span><p class="font-serif text-2xl font-semibold text-burgundy">Caramu Mendengar</p><span class="mt-3 text-[10px] tracking-widest uppercase text-charcoal/45">Balik kartu</span></div><div class="flip-face flip-back"><p class="font-serif text-2xl leading-snug">Bersamamu aku merasa cerita apa pun aman untuk didengarkan dan dipeluk.</p></div></div></button>
+          <button class="flip-card reveal" aria-label="Balik kartu alasan bersyukur"><div class="flip-inner"><div class="flip-face bg-[#f3e4e6] border border-burgundy/10"><span class="text-3xl mb-4">✦</span><p class="font-serif text-2xl font-semibold text-burgundy">Sikapmu</p><span class="mt-3 text-[10px] tracking-widest uppercase text-charcoal/45">Balik kartu</span></div><div class="flip-face flip-back"><p class="font-serif text-2xl leading-snug">Kebaikanmu hadir dengan cara tenang, konsisten, dan tulus.</p></div></div></button>
+          <button class="flip-card reveal" aria-label="Balik kartu alasan bersyukur"><div class="flip-inner"><div class="flip-face bg-white border border-burgundy/10"><span class="text-3xl mb-4">☀</span><p class="font-serif text-2xl font-semibold text-burgundy">Optimismemu</p><span class="mt-3 text-[10px] tracking-widest uppercase text-charcoal/45">Balik kartu</span></div><div class="flip-face flip-back"><p class="font-serif text-2xl leading-snug">Kamu mengajakku melihat kemungkinan indah di tengah hari-hari yang belum tentu mudah.</p></div></div></button>
+          <button class="flip-card reveal" aria-label="Balik kartu alasan bersyukur"><div class="flip-inner"><div class="flip-face bg-[#f3e4e6] border border-burgundy/10"><span class="text-3xl mb-4">⌂</span><p class="font-serif text-2xl font-semibold text-burgundy">Kehadiranmu</p><span class="mt-3 text-[10px] tracking-widest uppercase text-charcoal/45">Balik kartu</span></div><div class="flip-face flip-back"><p class="font-serif text-2xl leading-snug">Di dekatmu, aku menemukan rasa pulang yang sederhana namun utuh.</p></div></div></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="wishes" class="px-5 py-20 md:py-28 bg-white/55">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-10 reveal">
+          <p class="text-burgundy text-xs tracking-[.28em] font-semibold uppercase mb-3">Under the Same Sky</p>
+          <h2 class="font-serif text-4xl md:text-5xl font-semibold">Sentuh Bintang Harapan Kita</h2>
+          <p class="mt-4 text-sm text-charcoal/55">Walau berada di tempat berbeda, kita tetap menatap langit yang sama.</p>
+        </div>
+        <div class="wish-sky reveal" id="wishSky" aria-label="Langit interaktif berisi harapan romantis">
+          <button class="wish-star left-[12%] top-[18%]" type="button" data-wish="Semoga jarak ini hanya ada sampai aku bisa bersamamu secara nyata." aria-label="Bintang harapan pertama"></button>
+          <button class="wish-star left-[42%] top-[12%]" type="button" data-wish="Semoga kita selalu menemukan alasan untuk saling bertahan." aria-label="Bintang harapan kedua"></button>
+          <button class="wish-star right-[12%] top-[23%]" type="button" data-wish="Semoga setiap hari membawa kabar baik tentang kita." aria-label="Bintang harapan ketiga"></button>
+          <button class="wish-star left-[24%] top-[48%]" type="button" data-wish="Semoga tawa kecil kita tidak pernah kehilangan tempat pulang." aria-label="Bintang harapan keempat"></button>
+          <button class="wish-star right-[25%] top-[52%]" type="button" data-wish="Semoga satu hari nanti kita dapat menatap langit ini dari samping satu sama lain." aria-label="Bintang harapan kelima"></button>
+          <div class="wish-message" id="wishMessage">
+            <p class="font-serif text-xl md:text-2xl italic">Pilih satu bintang, lalu baca harapan yang kita simpan di dalamnya.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="surprise" class="px-5 py-20 md:py-28 bg-burgundy text-white overflow-hidden">
+      <div class="max-w-5xl mx-auto grid md:grid-cols-[.75fr_1.25fr] gap-10 md:gap-16 items-center">
+        <div class="text-center reveal">
+          <div class="relative mx-auto h-44 w-44">
+            <svg class="progress-ring h-44 w-44" viewBox="0 0 176 176" aria-label="Kemajuan perjalanan satu tahun">
+              <circle cx="88" cy="88" r="76" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="8"></circle>
+              <circle id="yearProgress" cx="88" cy="88" r="76" fill="none" stroke="#D8A7B1" stroke-width="8" stroke-linecap="round" stroke-dasharray="477.52" stroke-dashoffset="477.52"></circle>
+            </svg>
+            <div class="absolute inset-0 grid place-items-center">
+              <div><strong id="journeyDays" class="font-serif text-5xl">0</strong><span class="block mt-1 text-[10px] tracking-[.2em]">HARI BERSAMA</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <p class="text-rose text-xs tracking-[.28em] font-semibold uppercase mb-3">Satu hal kecil lagi</p>
+          <h2 class="font-serif text-4xl md:text-5xl font-semibold">Sentuh untuk menemukan pesan rahasia</h2>
+          <button id="lovePrompt" class="love-prompt mt-7 w-full rounded-2xl border border-white/20 bg-white/10 px-6 py-5 text-left backdrop-blur-sm" type="button">
+            <span id="lovePromptText" class="block font-serif text-2xl leading-snug">Walau jarak memisahkan, hati bisa tetap menemukan jalan pulang.</span>
+            <span class="mt-4 block text-[10px] tracking-[.2em] text-rose uppercase">Sentuh untuk pesan berikutnya ↻</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="promise" class="px-5 py-20 md:py-28">
+      <div class="promise-box max-w-3xl mx-auto rounded-[28px] reveal flex items-center justify-center p-7 md:p-12">
+        <div class="promise-lock absolute inset-0 z-10 flex flex-col items-center justify-center text-center px-6">
+          <div class="mb-5 grid h-20 w-20 place-items-center rounded-full border border-burgundy/15 bg-white text-3xl text-burgundy shadow-lg">♡</div>
+          <h2 class="font-serif text-3xl md:text-4xl font-semibold">Surprise Terakhir</h2>
+          <p class="mt-3 max-w-sm text-sm leading-7 text-charcoal/60">Ada satu janji yang baru akan terbuka saat kamu sudah siap.</p>
+          <button id="openPromise" class="mt-6 rounded-full bg-burgundy px-7 py-3 text-xs tracking-[.16em] text-white transition hover:bg-[#742d39]" type="button">BUKA JANJI KITA</button>
+        </div>
+        <div class="promise-content text-center">
+          <p class="text-burgundy text-xs tracking-[.28em] font-semibold uppercase">Janji untuk tahun-tahun berikutnya</p>
+          <h2 class="mt-4 font-serif text-4xl md:text-6xl font-semibold leading-tight text-burgundy">Aku akan terus memilihmu,<br><span class="italic">pelan, tulus, dan utuh.</span></h2>
+          <p class="mx-auto mt-6 max-w-xl text-sm leading-8 text-charcoal/65">Semoga jarak yang kini menguji kita berubah menjadi kisah tentang kesabaran. Sampai saatnya bertemu, mari jaga rasa ini—bukan hanya hari ini, tetapi juga setiap hari setelahnya.</p>
+          <div class="mt-7 text-burgundy text-xl tracking-[.5em]" aria-hidden="true">♥ ♥ ♥</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="px-5 py-16 text-center border-t border-burgundy/10">
+    <p class="max-w-xl mx-auto font-serif text-2xl md:text-3xl italic text-burgundy reveal">“Semoga setiap tahun berikutnya memberi kita lebih banyak alasan untuk saling memilih.”</p>
+    <p class="mt-7 text-[10px] md:text-xs tracking-[.18em] uppercase text-charcoal/55">Dibuat dengan penuh cinta • 1st Anniversary Nadra &amp; Ferdian</p>
+  </footer>
+
+  <script>
+    // Opening surprise
+    const openingScreen = document.getElementById("openingScreen");
+    document.body.style.overflow = "hidden";
+    document.getElementById("openSurprise").addEventListener("click", () => {
+      openingScreen.classList.add("closed");
+      document.body.style.overflow = "";
+      launchConfetti(180);
+    });
+
+    // Romantic touch effect
+    document.addEventListener("pointerdown", (event) => {
+      if (!openingScreen.classList.contains("closed")) return;
+      const heart = document.createElement("span");
+      heart.className = "touch-heart";
+      heart.textContent = ["♥", "♡", "✦"][Math.floor(Math.random() * 3)];
+      heart.style.left = event.clientX + "px";
+      heart.style.top = event.clientY + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 1250);
+    });
+
+    // Interactive wish stars
+    const wishMessage = document.getElementById("wishMessage");
+    document.querySelectorAll(".wish-star").forEach((star) => {
+      star.addEventListener("click", () => {
+        document.querySelectorAll(".wish-star").forEach((item) => item.classList.remove("active"));
+        star.classList.add("active");
+        wishMessage.classList.add("changing");
+        setTimeout(() => {
+          wishMessage.innerHTML = `<p class="font-serif text-xl md:text-2xl italic">${star.dataset.wish}</p>`;
+          wishMessage.classList.remove("changing");
+          launchConfetti(24);
+        }, 220);
+      });
+    });
+
+    // Confetti canvas
+    function launchConfetti(count = 100) {
+      const canvas = document.getElementById("confettiCanvas");
+      const context = canvas.getContext("2d");
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const colors = ["#8C3B4A", "#D8A7B1", "#FAF7F2", "#C98F9B", "#2C2C2C"];
+      const pieces = Array.from({ length: count }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: -20 - Math.random() * window.innerHeight * 0.35,
+        size: 5 + Math.random() * 8,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        velocityX: -2 + Math.random() * 4,
+        velocityY: 2 + Math.random() * 4,
+        rotation: Math.random() * Math.PI,
+        rotationSpeed: -0.12 + Math.random() * 0.24,
+        heart: Math.random() > 0.78
+      }));
+      const started = performance.now();
+      function draw(now) {
+        context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        pieces.forEach((piece) => {
+          piece.x += piece.velocityX;
+          piece.y += piece.velocityY;
+          piece.velocityY += 0.018;
+          piece.rotation += piece.rotationSpeed;
+          context.save();
+          context.translate(piece.x, piece.y);
+          context.rotate(piece.rotation);
+          context.fillStyle = piece.color;
+          if (piece.heart) {
+            context.font = `${piece.size * 2}px serif`;
+            context.fillText("♥", 0, 0);
+          } else {
+            context.fillRect(-piece.size / 2, -piece.size / 2, piece.size, piece.size * 0.65);
+          }
+          context.restore();
+        });
+        if (now - started < 5200) requestAnimationFrame(draw);
+        else context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      }
+      requestAnimationFrame(draw);
+    }
+
+    // Surprise prompts
+    const lovePrompts = [
+      "Walau jarak memisahkan, hati bisa tetap menemukan jalan pulang.",
+      "Terima kasih sudah bertahan dalam obrolan, tawa, dan hari-hari yang sederhana.",
+      "Kamu adalah bukti bahwa kedekatan tidak selalu diukur oleh jarak.",
+      "Dalam dunia penuh kemungkinan, aku tetap memilih kisah kita.",
+      "Sampai nanti kita bisa bertemu, aku akan menjaga rasa ini dengan baik.",
+      "Setiap pesan darimu selalu berhasil membuat hari terasa lebih hangat."
+    ];
+    let lovePromptIndex = 0;
+    document.getElementById("lovePrompt").addEventListener("click", () => {
+      lovePromptIndex = (lovePromptIndex + 1) % lovePrompts.length;
+      const text = document.getElementById("lovePromptText");
+      text.style.opacity = "0";
+      text.style.transform = "translateY(5px)";
+      setTimeout(() => {
+        text.textContent = lovePrompts[lovePromptIndex];
+        text.style.opacity = "1";
+        text.style.transform = "none";
+      }, 180);
+    });
+
+    // Relationship counter
+    const relationshipStart = new Date("2026-01-01T00:00:00");
+    function updateCounter() {
+      const now = new Date();
+      let elapsed = Math.max(0, now - relationshipStart);
+      const days = Math.floor(elapsed / 86400000);
+      elapsed %= 86400000;
+      const hours = Math.floor(elapsed / 3600000);
+      elapsed %= 3600000;
+      const minutes = Math.floor(elapsed / 60000);
+      const seconds = Math.floor((elapsed % 60000) / 1000);
+      document.getElementById("days").textContent = String(days);
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+      document.getElementById("journeyDays").textContent = String(days);
+      const ring = document.getElementById("yearProgress");
+      const circumference = 477.52;
+      const progress = Math.min(days / 365, 1);
+      ring.style.strokeDashoffset = String(circumference * (1 - progress));
+    }
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    // Reveal-on-scroll
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+
+    // Envelope
+    const envelope = document.getElementById("envelope");
+    const letterHint = document.getElementById("letterHint");
+    function toggleEnvelope() {
+      const isOpen = envelope.classList.toggle("open");
+      envelope.setAttribute("aria-expanded", String(isOpen));
+      letterHint.textContent = isOpen ? "Surat terbuka — tutup kembali" : "Klik untuk membuka surat";
+    }
+    envelope.addEventListener("click", toggleEnvelope);
+    envelope.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggleEnvelope();
+      }
+    });
+
+    // Final promise reveal
+    document.getElementById("openPromise").addEventListener("click", () => {
+      document.querySelector(".promise-box").classList.add("revealed");
+      launchConfetti(140);
+    });
+
+    // Flip cards
+    document.querySelectorAll(".flip-card").forEach((card) => {
+      card.addEventListener("click", () => card.classList.toggle("flipped"));
+    });
+
+    // Polaroid captions on touch
+    document.querySelectorAll(".polaroid").forEach((card) => {
+      card.addEventListener("click", () => card.classList.toggle("open"));
+    });
+
+    // Soft generated instrumental using Web Audio API
+    let audioContext = null;
+    let musicTimer = null;
+    let masterGain = null;
+    const musicBtn = document.getElementById("musicBtn");
+
+    function playChime(frequency, start, duration) {
+      if (!audioContext) return;
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(frequency, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.035, start + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+      oscillator.connect(gain);
+      gain.connect(masterGain);
+      oscillator.start(start);
+      oscillator.stop(start + duration + 0.05);
+    }
+
+    function startMelody() {
+      if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        masterGain = audioContext.createGain();
+        masterGain.gain.value = 0.7;
+        masterGain.connect(audioContext.destination);
+      }
+      if (audioContext.state === "suspended") audioContext.resume();
+      const melody = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 349.23, 440.00, 349.23, 329.63, 261.63];
+      let step = 0;
+      const tick = () => {
+        const now = audioContext.currentTime;
+        playChime(melody[step % melody.length], now, 1.6);
+        playChime(melody[step % melody.length] / 2, now, 2.2);
+        step++;
+      };
+      tick();
+      musicTimer = setInterval(tick, 1800);
+    }
+
+    function stopMelody() {
+      if (musicTimer) clearInterval(musicTimer);
+      musicTimer = null;
+      if (audioContext) audioContext.suspend();
+    }
+
+    musicBtn.addEventListener("click", () => {
+      const isPlaying = musicBtn.getAttribute("aria-pressed") === "true";
+      if (isPlaying) {
+        stopMelody();
+        musicBtn.setAttribute("aria-pressed", "false");
+        musicBtn.classList.remove("music-playing");
+        musicBtn.setAttribute("aria-label", "Putar musik latar");
+      } else {
+        startMelody();
+        musicBtn.setAttribute("aria-pressed", "true");
+        musicBtn.classList.add("music-playing");
+        musicBtn.setAttribute("aria-label", "Hentikan musik latar");
+      }
+    });
+  </script>
+</body>
+</html>
